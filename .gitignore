@@ -1,0 +1,19 @@
+node_modules
+dist/
+dist-single/
+.env
+.env.*
+!.env.example
+__pycache__/
+
+# Copyrighted Settlers III reference material - keep it out of version control.
+reference/*/raw/
+reference/*/extracted/
+reference
+.claude/worktrees/
+voice/.verify.json
+
+# Native Rust builds and local screenshots.
+/target/
+/rust/captures/
+.DS_Store

@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Covenant Lands · Architecture study</title><style>body{margin:0;padding:28px;background:#e9dec3;color:#352d21;font:16px Georgia}h1{font-weight:400;margin:0 0 8px}p{max-width:650px;line-height:1.5}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}article{border:1px solid #b9a786;padding:12px;text-align:center;background:#f4e9d1}img{width:180px;height:180px;image-rendering:auto}h2{font-size:16px;font-weight:400;margin:0}</style><h1>Two settlement traditions</h1><p>Actual game models · Judean-inspired Nephite settlements and Preclassic Mesoamerican-inspired Lamanite settlements. Interpretive art direction, not an archaeological identification.</p><p id="status">Rendering game models…</p><main></main><script type="module">
+import {generateIcons,buildingIcons} from '../src/ui/icons.ts';
+import {BUILDINGS} from '../src/game/defs.ts';
+const {lodReady} = await import('../src/render/lod.ts');
+await lodReady;
+const types=['hq','residence_s','temple','tower_s','castle','mill','woodcutter','storehouse'];
+await generateIcons(0);const nephite=new Map(buildingIcons);
+await generateIcons(1);const lamanite=new Map(buildingIcons);
+for(const type of types)for(const [label,icons] of [['Nephite',nephite],['Lamanite',lamanite]]){const card=document.createElement('article');const img=document.createElement('img');img.src=icons.get(type);img.alt=label+' '+BUILDINGS[type].name;const name=document.createElement('h2');name.textContent=label+' · '+BUILDINGS[type].name;card.append(img,name);document.querySelector('main').append(card)}
+document.querySelector('#status').textContent='Both cultures rendered successfully · 37 buildings per culture.';
+</script></html>

@@ -1,0 +1,30 @@
+{
+  "name": "covenant-lands-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:single": "tsc --noEmit && vite build --mode single",
+    "preview": "vite preview",
+    "benchmark": "npm run build && node scripts/perf-benchmark.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx scripts/covenant-check.ts"
+  },
+  "dependencies": {
+    "three": "^0.186.1",
+    "trystero": "^0.25.4"
+  },
+  "devDependencies": {
+    "@types/three": "^0.186.0",
+    "puppeteer-core": "^25.12.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.1",
+    "vite-plugin-singlefile": "^2.3.3"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}
